@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argusdir"
+dynamic = ["version"]
+description = "Content discovery with verified findings for authorised security testing"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+keywords = ["security", "pentest", "content-discovery", "red-team"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = ["requests>=2.31", "urllib3>=1.26.18", "rich>=13.0", "cryptography>=42.0"]
+
+[project.optional-dependencies]
+socks = ["PySocks>=1.7.1"]
+dev = ["pytest>=7", "pytest-timeout>=2", "hypothesis>=6", "ruff>=0.6", "bandit>=1.7", "pip-audit>=2.7", "build>=1"]
+
+[project.scripts]
+argusdir = "argusdir.cli:entry"
+
+[project.urls]
+Source = "https://github.com/Alb4don/ArgusDir"
+
+[tool.setuptools]
+packages = ["argusdir"]
+py-modules = ["ai_dirscan", "argus_console", "argus_triage"]
+
+[tool.setuptools.dynamic]
+version = { attr = "argusdir.__version__" }
+
+[tool.ruff]
+line-length = 160
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "S", "SIM", "RUF", "ERA"]
+ignore = ["E501", "RUF001", "RUF012", "SIM117"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"benchmarks/*" = ["S311"]
+"argusdir/store.py" = ["S105"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 120
